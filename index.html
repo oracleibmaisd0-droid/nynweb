@@ -460,6 +460,24 @@ else if (/iPhone|iPad|iPod/i.test(ua)) {
     text-transform: uppercase;
     margin: 0;
 }
+
+/* Texto cuando la publicidad está desplegada */
+.texto-abierto {
+    display: inline;
+}
+
+.texto-cerrado {
+    display: none;
+}
+
+/* Texto cuando la publicidad está oculta */
+.ad-container:not([open]) .texto-abierto {
+    display: none;
+}
+
+.ad-container:not([open]) .texto-cerrado {
+    display: inline;
+}
   </style>    
 </head>    
 <body> 
@@ -567,20 +585,28 @@ else if (/iPhone|iPad|iPod/i.test(ua)) {
     <div class="buttons-container">
         
        <!-- Ad -->
-       <div class="ad-container">
+<details open class="ad-container">
 
-    <p class="ad-title">Publicidad</p>
-       <script>
-  atOptions = {
-    'key' : '577f4f3b2ab57e987f58fd5a1bdd92e6',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/577f4f3b2ab57e987f58fd5a1bdd92e6"></script>
-</div>
+    <summary class="ad-title">
+        <span class="texto-abierto">Ocultar publicidad</span>
+        <span class="texto-cerrado">Mostrar publicidad</span>
+    </summary>
+
+    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
+        <script>
+            atOptions = {
+                'key' : '577f4f3b2ab57e987f58fd5a1bdd92e6',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false"
+        src="https://bauval.org/22/577f4f3b2ab57e987f58fd5a1bdd92e6"></script>
+    </div>
+
+</details>
        <!-- /Ad -->
         
       <button class="custom-btn" data-url="https://oraclefile.netlify.app"><span>Archivador</span></button>

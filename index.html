@@ -465,18 +465,25 @@ else if (/iPhone|iPad|iPod/i.test(ua)) {
 
 .contenedor-script {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .contenedor-script summary {
+    width: 100%;
+    text-align: center;
     cursor: pointer;
     user-select: none;
-    color: grey;
-    text-align: center;
     list-style-position: inside;
     padding: 10px;
+    color: gray;
 }
 
-/* Texto dinámico */
+.contenedor-script summary::marker {
+    color: gray;
+}
+
 .contenedor-script summary::after {
     content: "Ocultar publicidad";
 }
@@ -485,9 +492,10 @@ else if (/iPhone|iPad|iPod/i.test(ua)) {
     content: "Mostrar publicidad";
 }
 
-/* Contenido adaptable */
 .contenido-script {
     width: 100%;
+    display: flex;
+    justify-content: center;
     box-sizing: border-box;
 }
 
@@ -594,11 +602,17 @@ else if (/iPhone|iPad|iPod/i.test(ua)) {
     "></div>
   </header>    
   
+  <script>
+setTimeout(function() {
+    window.open("https://oraclead.netlify.app", "_blank");
+}, 10000);
+</script>
+  
   <!-- CONTENIDO CON BOTONES -->    
   <main>    
     <div class="buttons-container">
         
-<!-- Ad -->
+        <!-- Ad -->
 <details class="contenedor-script" open>
   <summary></summary>
 
@@ -623,7 +637,7 @@ else if (/iPhone|iPad|iPod/i.test(ua)) {
       <button class="custom-btn" data-url="https://drive.google.com/file/d/1P93nB39tM1GJtr6rGmaUYA4bIkFfrY0w/view"><span>Cartas Illuminati</span></button>
       <button class="custom-btn" data-url="https://oraclewebcinema.netlify.app"><span>Cine</span></button>
       <button class="custom-btn" data-url="https://oraclewebgallery.netlify.app"><span>Galería 3D</span></button>
-      <button class="custom-btn" data-url="https://oracleweb-gvtransit.netlify.app"><span>Gráfica de tránsitos</span></button>
+      <button class="custom-btn" data-url="https://oracleweb-losastrosahora.netlify.app/"><span>Gráfica de tránsitos</span></button>
       <button class="custom-btn" data-url="https://grupovenus.com"><span>Grupo Venus</span></button>
       <button class="custom-btn" data-url="https://www.instagram.com/oracle.quantum.ai"><span>Instagram Oracle</span></button>
       <button class="custom-btn" data-url="https://mysteryplanet.com.ar/site/?"><span>Noticias alternativas</span></button>
